@@ -1,7 +1,9 @@
 package com.itk.EmployeeManagement.service;
 
+import com.itk.EmployeeManagement.dto.EmployeeRequest;
 import com.itk.EmployeeManagement.dto.EmployeeResponse;
 import com.itk.EmployeeManagement.exception.ResourceNotFoundException;
+import com.itk.EmployeeManagement.model.Department;
 import com.itk.EmployeeManagement.model.Employee;
 import com.itk.EmployeeManagement.projection.EmployeeProjection;
 import com.itk.EmployeeManagement.repository.DepartmentRepository;
@@ -33,6 +35,46 @@ public class EmployeeService {
                 .orElseThrow(() ->
                         new ResourceNotFoundException(String.format("Сотрудник с ID %d не найден", id)));
         return mapToResponse(employee);
+    }
+
+    @Transactional
+    public EmployeeResponse createEmployee(EmployeeRequest request) {
+        Department department = departmentRepository.findById(request.getDepartmentId())
+                .orElseThrow(() -> new ResourceNotFoundException(String.format("Отдел с ID %d не найден",
+                        request.getDepartmentId())));
+        Employee employee = new Employee();
+        employee.setFirstName(request.getFirstName());
+        employee.setLastName(request.getLastName());
+        employee.setPosition(request.getPosition());
+        employee.setSalary(request.getSalary());
+        employee.setDepartment(department);
+        Employee savedEmployee = employeeRepository.save(employee);
+        return mapToResponse(savedEmployee);
+    }
+
+    @Transactional
+    public EmployeeResponse updateEmployee(Long id, EmployeeRequest request) {
+        Employee employee = employeeRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(String.format("Сотрудник с ID %d не найден", id)));
+        Department department = departmentRepository.findById(request.getDepartmentId())
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(String.format("Отдел с ID %d не найден",
+                                request.getDepartmentId())));
+        employee.setFirstName(request.getFirstName());
+        employee.setLastName(request.getLastName());
+        employee.setPosition(request.getPosition());
+        employee.setSalary(request.getSalary());
+        employee.setDepartment(department);
+        Employee updatedEmployee = employeeRepository.save(employee);
+        return mapToResponse(updatedEmployee);
+    }
+
+    @Transactional
+    public void deleteEmployee(Long id) {
+        Employee employee = employeeRepository.findById(id).orElseThrow(() ->
+                        new ResourceNotFoundException(String.format("Сотрудник с ID %d не найден", id)));
+        employeeRepository.delete(employee);
     }
 
     private EmployeeResponse mapToResponse(Employee employee) {
