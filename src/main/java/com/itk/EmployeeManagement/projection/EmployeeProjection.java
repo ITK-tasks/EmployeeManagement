@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 public interface EmployeeProjection {
 
     default String getFullName() {
-        return getFirstName() + " " + getLastName();
+        return String.format("%s %s",getLastName(), getFirstName());
     }
 
     String getPosition();
