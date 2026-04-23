@@ -1,0 +1,85 @@
+databaseChangeLog:
+  - changeSet:
+      id: 2
+      author: zhe
+      changes:
+        - insert:
+            tableName: departments
+            columns:
+              - column: { name: id, valueNumeric: 1 }
+              - column: { name: name, value: "IT Department" }
+        - insert:
+            tableName: departments
+            columns:
+              - column: { name: id, valueNumeric: 2 }
+              - column: { name: name, value: "HR Department" }
+        - insert:
+            tableName: departments
+            columns:
+              - column: { name: id, valueNumeric: 3 }
+              - column: { name: name, value: "Finance Department" }
+        - insert:
+            tableName: departments
+            columns:
+              - column: { name: id, valueNumeric: 4 }
+              - column: { name: name, value: "Marketing Department" }
+        - insert:
+            tableName: departments
+            columns:
+              - column: { name: id, valueNumeric: 5 }
+              - column: { name: name, value: "Sales Department" }
+
+        - insert:
+            tableName: employees
+            columns:
+              - column: { name: id, valueNumeric: 1 }
+              - column: { name: first_name, value: "Иван" }
+              - column: { name: last_name, value: "Петров" }
+              - column: { name: position, value: "Senior Java Developer" }
+              - column: { name: salary, valueNumeric: 250000.00 }
+              - column: { name: department_id, valueNumeric: 1 }
+        - insert:
+            tableName: employees
+            columns:
+              - column: { name: id, valueNumeric: 2 }
+              - column: { name: first_name, value: "Мария" }
+              - column: { name: last_name, value: "Иванова" }
+              - column: { name: position, value: "HR Manager" }
+              - column: { name: salary, valueNumeric: 180000.00 }
+              - column: { name: department_id, valueNumeric: 2 }
+        - insert:
+            tableName: employees
+            columns:
+              - column: { name: id, valueNumeric: 3 }
+              - column: { name: first_name, value: "Алексей" }
+              - column: { name: last_name, value: "Сидоров" }
+              - column: { name: position, value: "Financial Analyst" }
+              - column: { name: salary, valueNumeric: 200000.00 }
+              - column: { name: department_id, valueNumeric: 3 }
+        - insert:
+            tableName: employees
+            columns:
+              - column: { name: id, valueNumeric: 4 }
+              - column: { name: first_name, value: "Елена" }
+              - column: { name: last_name, value: "Козлова" }
+              - column: { name: position, value: "Marketing Specialist" }
+              - column: { name: salary, valueNumeric: 160000.00 }
+              - column: { name: department_id, valueNumeric: 4 }
+        - insert:
+            tableName: employees
+            columns:
+              - column: { name: id, valueNumeric: 5 }
+              - column: { name: first_name, value: "Дмитрий" }
+              - column: { name: last_name, value: "Смирнов" }
+              - column: { name: position, value: "Sales Manager" }
+              - column: { name: salary, valueNumeric: 220000.00 }
+              - column: { name: department_id, valueNumeric: 5 }
+        - insert:
+            tableName: employees
+            columns:
+              - column: { name: id, valueNumeric: 6 }
+              - column: { name: first_name, value: "Анна" }
+              - column: { name: last_name, value: "Волкова" }
+              - column: { name: position, value: "Junior Developer" }
+              - column: { name: salary, valueNumeric: 120000.00 }
+              - column: { name: department_id, valueNumeric: 1 }
