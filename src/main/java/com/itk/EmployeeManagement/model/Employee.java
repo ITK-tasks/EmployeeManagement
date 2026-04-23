@@ -54,5 +54,4 @@ public class Employee {
     @JoinColumn(name = "department_id", nullable = false)
     @NotNull(message = "Отдел не может быть пустым")
     private Department department;
-
 }

@@ -18,4 +18,6 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
                    d.name AS departmentName
                    FROM Employee e JOIN e.department d""")
     Page<EmployeeProjection> findAllProjected(Pageable pageable);
+
+    long countByDepartmentId(Long departmentId);
 }
